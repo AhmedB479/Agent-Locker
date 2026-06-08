@@ -1,0 +1,61 @@
+body {
+  font-family: var(--vscode-font-family);
+  color: var(--vscode-foreground);
+  padding: 8px;
+}
+
+.mode-switcher {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.mode-switcher button {
+  flex: 1;
+}
+.mode-switcher button.active {
+  font-weight: bold;
+  outline: 1px solid var(--vscode-focusBorder);
+}
+
+.status-line {
+  font-size: 1.1em;
+  margin: 8px 0;
+}
+.status-line.locked { color: var(--vscode-errorForeground); }
+.status-line.idle { color: var(--vscode-charts-green); }
+
+.countdown {
+  font-size: 1.6em;
+  font-variant-numeric: tabular-nums;
+}
+
+.extension-list { margin: 12px 0; }
+.extension-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.primary-action { width: 100%; padding: 8px; margin: 8px 0; }
+
+.early-exit {
+  margin-top: 16px;
+  opacity: 0.6;
+  font-size: 0.85em;
+}
+.early-exit button {
+  background: none;
+  border: none;
+  color: var(--vscode-textLink-foreground);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.friction-gate {
+  border: 1px solid var(--vscode-errorForeground);
+  padding: 12px;
+  margin-top: 8px;
+}
+
+.streak { font-size: 0.85em; opacity: 0.7; }
