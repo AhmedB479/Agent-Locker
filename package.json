@@ -1,0 +1,73 @@
+{
+  "name": "agent-locker",
+  "displayName": "Agent Locker",
+  "description": "Lock yourself out of AI coding tools for a configurable cooldown to build independent problem-solving habits.",
+  "version": "0.1.0",
+  "publisher": "agent-locker",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "agentLocker",
+          "title": "Agent Locker",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "agentLocker": [
+        {
+          "type": "webview",
+          "id": "agentLocker.panel",
+          "name": "Agent Locker"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Agent Locker",
+      "properties": {
+        "agentLocker.blockedDomains": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [
+            "api.githubcopilot.com",
+            "api.anthropic.com",
+            "api.openai.com",
+            "api.codeium.com",
+            "api.continue.dev",
+            "generativelanguage.googleapis.com",
+            "api.tabnine.com",
+            "api.cursor.sh"
+          ],
+          "description": "Domains blocked at the OS firewall level while a lock session is active."
+        },
+        "agentLocker.defaultLockMinutes": {
+          "type": "number",
+          "default": 10,
+          "description": "Default Lock Mode session duration, in minutes."
+        },
+        "agentLocker.defaultCooldownMinutes": {
+          "type": "number",
+          "default": 10,
+          "description": "Default Interval Mode cooldown duration, in minutes."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -p ./ -w",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.x"
+  }
+}
