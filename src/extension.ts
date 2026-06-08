@@ -1,20 +1,36 @@
 import * as vscode from 'vscode';
+import { ExtensionCore, DaemonBridge } from './core';
 
-// Each layer registers itself here. Implementations land on their own
-// branches (feature/ui-layer, feature/extension-core, feature/daemon-bridge).
+// UI provider lands on feature/ui-layer; DaemonBridgeService lands on
+// feature/daemon-bridge. Both implement the contracts Core depends on
+// (ViewProvider / DaemonBridge) — wiring the real implementations in is a
+// one-line swap once those branches merge.
 
-export function activate(context: vscode.ExtensionContext): void {
+/** No-op stand-in until DaemonBridgeService merges. Degrades gracefully, exactly like a real unavailable daemon would. */
+const noopDaemon: DaemonBridge = {
+  async block() {},
+  async unblock() {},
+  isAvailable: () => false,
+};
+
+let core: ExtensionCore | undefined;
+
+export async function activate(context: vscode.ExtensionContext): Promise<void> {
   console.log('Agent Locker activated');
 
-  // Wiring placeholders — filled in by the layers below as they merge in:
-  //   const core = new ExtensionCore(context);
-  //   const provider = new AgentLockerViewProvider(context.extensionUri, core);
-  //   context.subscriptions.push(
-  //     vscode.window.registerWebviewViewProvider('agentLocker.panel', provider)
-  //   );
-  //   await core.start();
+  // Replaced by AgentLockerViewProvider once feature/ui-layer merges:
+  const provider = {
+    postState: (state: unknown) => console.log('Agent Locker view state', state),
+  };
+
+  core = new ExtensionCore(context, provider, noopDaemon);
+  await core.start();
+
+  // Once the real provider exists:
+  //   const provider = new AgentLockerViewProvider(context.extensionUri, (e) => core!.handleUIEvent(e));
+  //   context.subscriptions.push(vscode.window.registerWebviewViewProvider('agentLocker.panel', provider));
 }
 
-export function deactivate(): void {
-  // Safety net: flush any active firewall block via the daemon bridge.
+export async function deactivate(): Promise<void> {
+  await core?.dispose();
 }
